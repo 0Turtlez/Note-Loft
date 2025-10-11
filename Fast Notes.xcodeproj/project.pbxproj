@@ -6,10 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		A28B406B2E9AE24800D6B74D /* PencilKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A217BC112E92D749002352A7 /* PencilKit.framework */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXContainerItemProxy section */
 		A2561EFA2E8F389B00C38B4D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -28,7 +24,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		A217BC112E92D749002352A7 /* PencilKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PencilKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/PencilKit.framework; sourceTree = DEVELOPER_DIR; };
 		A2561EE52E8F389900C38B4D /* Fast Notes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Fast Notes.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2561EF92E8F389B00C38B4D /* Fast NotesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Fast NotesTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2561F032E8F389B00C38B4D /* Fast NotesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Fast NotesUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -38,11 +33,11 @@
 		A2561F0B2E8F389B00C38B4D /* Exceptions for "Fast Notes" folder in "Fast Notes" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Info.plist,
+				Application/Info.plist,
 			);
 			platformFiltersByRelativePath = {
-				CanvasViewIOS.swift = (ios, );
-				CanvasViewMac.swift = (macos, );
+				Views/Drawing/CanvasViewIOS.swift = (ios, );
+				Views/Drawing/CanvasViewMac.swift = (macos, );
 			};
 			target = A2561EE42E8F389900C38B4D /* Fast Notes */;
 		};
@@ -74,7 +69,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A28B406B2E9AE24800D6B74D /* PencilKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -95,21 +89,12 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A217BC102E92D749002352A7 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				A217BC112E92D749002352A7 /* PencilKit.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		A2561EDC2E8F389900C38B4D = {
 			isa = PBXGroup;
 			children = (
 				A2561EE72E8F389900C38B4D /* Fast Notes */,
 				A2561EFC2E8F389B00C38B4D /* Fast NotesTests */,
 				A2561F062E8F389B00C38B4D /* Fast NotesUITests */,
-				A217BC102E92D749002352A7 /* Frameworks */,
 				A2561EE62E8F389900C38B4D /* Products */,
 			);
 			sourceTree = "<group>";
@@ -312,6 +297,7 @@
 				DEVELOPMENT_TEAM = AUKFBMRU6N;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -359,6 +345,7 @@
 				DEVELOPMENT_TEAM = AUKFBMRU6N;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;

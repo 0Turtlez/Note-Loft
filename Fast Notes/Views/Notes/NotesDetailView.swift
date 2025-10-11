@@ -33,11 +33,16 @@ struct NoteDetailView: View {
                 .bold()
                 .padding(.horizontal)
 #if os(iOS)
-            CanvasView(drawing: $drawing, toolPicker: $toolPicker)
+            // Use the iOS-specific canvas with its tool picker
+            CanvasViewIOS(drawing: $drawing, toolPicker: $toolPicker)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 
 #else
-            CanvasView(drawing: $drawing)
+            // Use the new, interactive macOS canvas
+            CanvasViewMac(drawing: $drawing)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .border(Color.gray, width: 1)
+                .padding()
 #endif
         }
 #if os(iOS)
@@ -57,8 +62,6 @@ struct NoteDetailView: View {
                 }
             }
 #endif
-            
-            
         }
         .padding()
         .navigationTitle("Edit Note")
