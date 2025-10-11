@@ -17,6 +17,7 @@ struct FastNotesApp: App {
     @NSApplicationDelegateAdaptor(NSAppDelegate.self) var appDelegate
     #endif
 
+    @State private var viewMode: ViewMode = .list
     var body: some Scene {
         WindowGroup {
             NotesListView()

@@ -11,6 +11,7 @@ struct NotesListView: View {
     private var notes: FetchedResults<Note>
 
     @State private var searchText = ""
+    @State private var viewMode: ViewMode = .list
         
     var body: some View {
         NavigationStack {
@@ -42,19 +43,31 @@ struct NotesListView: View {
                 updatePredicate(with: newValue)
             }
             .toolbar{
-                #if os(iOS)
+                #if os(macOS)
+                ToolbarItemGroup(placement: .primaryAction) {
+                    Button(action: addNote) {
+                        Label("Add Note", systemImage: "plus")
+                    }
+
+                    Picker("View Mode", selection: $viewMode) {
+                        Label("List", systemImage: "list.bullet").tag(ViewMode.list)
+                        Label("Grid", systemImage: "square.grid.2x2").tag(ViewMode.grid)
+                    }
+                    .pickerStyle(.segmented)
+                }
+                #else
                 ToolbarItem() {
                     EditButton()
                 }
-                #endif
-                ToolbarItem(){
+
+                ToolbarItemGroup(){
                     Button(action: addNote) {
                         Label("Add Note", systemImage: "plus")
                     }
                 }
+                #endif
             }
         }
-
     }
     
     private func updatePredicate(with searchText: String) {

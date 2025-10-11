@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A2257E842E92F15600ED0C52 /* PencilKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A217BC112E92D749002352A7 /* PencilKit.framework */; };
+		A28B406B2E9AE24800D6B74D /* PencilKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A217BC112E92D749002352A7 /* PencilKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -74,7 +74,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A2257E842E92F15600ED0C52 /* PencilKit.framework in Frameworks */,
+				A28B406B2E9AE24800D6B74D /* PencilKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

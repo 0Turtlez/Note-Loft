@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import PencilKit
 
@@ -19,3 +20,4 @@ class CustomCanvasView: NSView {
         super.draw(dirtyRect)
     }
 }
+#endif

@@ -118,7 +118,6 @@ struct NoteDetailView: View {
             note.content = noteContent
             note.dateLastModified = Date()
 
-            // --- END: MODIFIED CODE ---
 
             // Save the context if there are any changes.
             if viewContext.hasChanges {
