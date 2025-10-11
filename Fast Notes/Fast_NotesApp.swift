@@ -1,21 +1,30 @@
 //
-//  Fast_NotesApp.swift
+//  main.swift
 //  Fast Notes
 //
-//  Created by Zachary Davis on 10/2/25.
+//  Created by Zachary Davis on 10/4/25.
 //
 
 import SwiftUI
 import CoreData
 
 @main
-struct Fast_NotesApp: App {
-    let persistenceController = PersistenceController.shared
+struct FastNotesApp: App {
+    
+    #if os(iOS)
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    #else
+    @NSApplicationDelegateAdaptor(NSAppDelegate.self) var appDelegate
+    #endif
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            NotesListView()
+                .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
         }
     }
+}
+
+#Preview {
+    NotesListView()
 }
