@@ -9,37 +9,19 @@ import PencilKit
 
 #if os(macOS)
 
-struct CanvasViewMac : NSViewRepresentable {
+struct CanvasViewMac : View {
     // Drawing Data
     @Binding var drawing : PKDrawing
     
-    func makeNSView(context: Context) -> PKCanvasView {
-        let canvasView = PKCanvasView()
-        canvasView.drawing = drawing
-        canvasView.delegate = context.coordinator
-        return canvasView
-    }
-    
-    func updateNSView(_ nsView: PKCanvasView, context: Context) {
-        nsView.drawing = drawing
-    }
-    
-    func makeCoordinator() -> Coordinator {
-        Coordinator(self)
-    }
-    
-    class Coordinator: NSObject, PKCanvasViewDelegate {
-        var parent: CanvasViewMac
-        
-        init(_ parent: CanvasViewMac) {
-            self.parent = parent
-        }
-        
-        
-        func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
-            DispatchQueue.main.async {
-                self.parent.drawing = canvasView.drawing
-            }
+    var body: some View {
+        if !drawing.strokes.isEmpty {
+            DrawingImageViewMac(drawing: drawing)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .border(Color.gray, width: 1)
+                .padding()
+        } else {
+            Text("No Drawing To Display. Draw on an iOS or iPadOS device to see it here.")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 }

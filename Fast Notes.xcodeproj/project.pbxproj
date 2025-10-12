@@ -33,7 +33,7 @@
 		A2561F0B2E8F389B00C38B4D /* Exceptions for "Fast Notes" folder in "Fast Notes" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Application/Info.plist,
+				Info.plist,
 			);
 			platformFiltersByRelativePath = {
 				Views/Drawing/CanvasViewIOS.swift = (ios, );

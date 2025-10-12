@@ -2,21 +2,16 @@ import SwiftUI
 import CoreData
 
 struct NotesListView: View {
+    @StateObject private var viewModel = NotesListViewModel()
     
     @Environment(\.managedObjectContext) private var viewContext
     
-    @FetchRequest(
-        sortDescriptors: [NSSortDescriptor(keyPath: \Note.dateCreated, ascending: false)],
-        animation: .default)
-    private var notes: FetchedResults<Note>
-
-    @State private var searchText = ""
     @State private var viewMode: ViewMode = .list
         
     var body: some View {
         NavigationStack {
             List {
-                ForEach(notes) { note in
+                ForEach(viewModel.notes) { note in
                     NavigationLink(destination: NoteDetailView(note: note)) {
                         VStack(alignment: .leading) {
                             Text(note.name ?? "Untitled Note")
@@ -29,23 +24,23 @@ struct NotesListView: View {
                     #if os(macOS)
                     .contextMenu{
                         Button("Delete", role: .destructive){
-                            delete(note: note)
+                            viewModel.delete(note: note)
                         }
                     }
                     #endif
                 }
-                .onDelete(perform:deleteNotes)
+                .onDelete(perform:viewModel.deleteNotes)
 
             }
-            .searchable(text: $searchText)
+            .searchable(text: $viewModel.searchText)
             .navigationTitle("Notes")
-            .onChange(of: searchText) { oldValue, newValue in
-                updatePredicate(with: newValue)
+            .onChange(of: viewModel.searchText) { oldValue, newValue in
+                viewModel.updatePredicate(with: newValue)
             }
             .toolbar{
                 #if os(macOS)
                 ToolbarItemGroup(placement: .primaryAction) {
-                    Button(action: addNote) {
+                    Button(action: viewModel.addNote) {
                         Label("Add Note", systemImage: "plus")
                     }
 
@@ -61,62 +56,12 @@ struct NotesListView: View {
                 }
 
                 ToolbarItemGroup(){
-                    Button(action: addNote) {
+                    Button(action: viewModel.addNote) {
                         Label("Add Note", systemImage: "plus")
                     }
                 }
                 #endif
             }
-        }
-    }
-    
-    private func updatePredicate(with searchText: String) {
-        if searchText.isEmpty {
-            notes.nsPredicate = nil
-        } else {
-            let predicate = NSPredicate(
-                format: "name CONTAINS[c] %@ or content CONTAINS[c] %@",
-                searchText, searchText
-            )
-            notes.nsPredicate = predicate
-        }
-    }
-    
-    private func addNote(){
-        withAnimation {
-            let newNote = Note(context: viewContext)
-            newNote.id = UUID()
-            newNote.name = "New Note"
-            newNote.content = ""
-            newNote.dateCreated = Date()
-            newNote.dateLastModified = Date()
-            newNote.isFavorited = false
-
-            saveContext()
-        }
-    }
-    
-    private func delete(note: Note) {
-        withAnimation {
-            viewContext.delete(note)
-            saveContext()
-        }
-    }
-
-    private func deleteNotes(offsets: IndexSet) {
-        withAnimation {
-            offsets.map { notes[$0] }.forEach(viewContext.delete)
-            saveContext()
-        }
-    }
-        
-    // Function to save changes
-    private func saveContext() {
-        do {
-            try viewContext.save()
-        } catch {
-            let nsError = error as NSError
-            fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
         }
     }
 }
