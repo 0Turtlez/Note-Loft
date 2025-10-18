@@ -21,7 +21,6 @@ class NotesListViewModel: NSObject, ObservableObject {
     // Published arrary that will give the notes to list
     @Published var notes: [Note] = []
     
-    // Where did the orignal come from, why is this now a controller
     // Core Data Fetching mechanism
     private var fetchedResultsController: NSFetchedResultsController<Note>!
     
@@ -32,7 +31,7 @@ class NotesListViewModel: NSObject, ObservableObject {
     // Setup
     init(context: NSManagedObjectContext = PersistenceController.shared.container.viewContext) {
         self.viewContext = context
-        super.init() // Why super?
+        super.init()
         setupFetchedResultsController()
         performFetch()
     }
