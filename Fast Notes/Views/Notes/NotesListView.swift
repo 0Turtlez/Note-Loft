@@ -1,10 +1,7 @@
 import SwiftUI
-import CoreData
 
 struct NotesListView: View {
     @StateObject private var viewModel = NotesListViewModel()
-    
-    @Environment(\.managedObjectContext) private var viewContext
     
     @State private var viewMode: ViewMode = .list
         
@@ -14,9 +11,9 @@ struct NotesListView: View {
                 ForEach(viewModel.notes) { note in
                     NavigationLink(destination: NoteDetailView(note: note)) {
                         VStack(alignment: .leading) {
-                            Text(note.name ?? "Untitled Note")
+                            Text(note.name)
                                 .font(.headline)
-                            Text((note.content ?? "").prefix(20))
+                            Text(note.content.prefix(20))
                                 .font(.subheadline)
                                 .foregroundColor(.secondary)
                         }
@@ -29,14 +26,11 @@ struct NotesListView: View {
                     }
                     #endif
                 }
-                .onDelete(perform:viewModel.deleteNotes)
+                .onDelete(perform: viewModel.deleteNotes)
 
             }
             .searchable(text: $viewModel.searchText)
             .navigationTitle("Notes")
-            .onChange(of: viewModel.searchText) { oldValue, newValue in
-                viewModel.updatePredicate(with: newValue)
-            }
             .toolbar{
                 #if os(macOS)
                 ToolbarItemGroup(placement: .primaryAction) {

@@ -1,119 +1,77 @@
-//
-//  NotesListViewModel.swift
-//  Fast Notes
-//
-//  Created by Zachary Davis on 10/11/25.
-//  This class handles all business and data fetching logic for NotesDetailView.
-
-
 import Foundation
-import CoreData
 import SwiftUI
 import Combine
 
-class NotesListViewModel: NSObject, ObservableObject {
+class NotesListViewModel: ObservableObject {
     
     // MARK: Dependencies
+    private let noteRepository: NoteRepository
+    private var cancellables = Set<AnyCancellable>()
     
-    private let viewContext: NSManagedObjectContext
-    
-    // Required for ObservableObject
-    // Published arrary that will give the notes to list
+    // MARK: Published Properties
     @Published var notes: [Note] = []
-    
-    // Core Data Fetching mechanism
-    private var fetchedResultsController: NSFetchedResultsController<Note>!
-    
-    
-    // Published string for search input, the view will bind this data
     @Published var searchText: String = ""
     
-    // Setup
-    init(context: NSManagedObjectContext = PersistenceController.shared.container.viewContext) {
-        self.viewContext = context
-        super.init()
-        setupFetchedResultsController()
-        performFetch()
-    }
-    
-    // MARK: Core Data Setup
-    private func setupFetchedResultsController() {
-        let fetchRequest: NSFetchRequest<Note> = Note.fetchRequest() // this is from the old code, kinda, if i wanted to fetch something else would  I also use this just NSFetchRequest<SomethingElse> = SomethingElse.fetchRequest()
-        fetchRequest.sortDescriptors = [NSSortDescriptor(keyPath: \Note.dateCreated, ascending: false)]
+    // MARK: Initialization
+    init(noteRepository: NoteRepository = CoreDataNoteRepository()) {
+        self.noteRepository = noteRepository
         
-        fetchedResultsController = NSFetchedResultsController(
-            fetchRequest: fetchRequest,
-            managedObjectContext: viewContext,
-            sectionNameKeyPath: nil,
-            cacheName: nil
-        )// is this just the init fetch request? is that why... OOOOOOHH, we made the fetch request before, but we never ran it we pre made it then loaded it in, the edited the property the following lin then we plugged it in
-        fetchedResultsController.delegate = self
-    }
-    private func performFetch() {
-        do {
-            try fetchedResultsController.performFetch()
-            updateNotesFromController()
-        } catch {
-            print("Failed to perform fetch: \(error.localizedDescription)")
-        }
+        $searchText
+            .debounce(for: .milliseconds(300), scheduler: RunLoop.main)
+            .removeDuplicates()
+            .sink { [weak self] searchText in
+                self?.fetchNotes(with: searchText)
+            }
+            .store(in: &cancellables)
+
+        fetchNotes()
     }
     
-    private func updateNotesFromController() {
-        DispatchQueue.main.async {
-            self.notes = self.fetchedResultsController.fetchedObjects ?? []
-        }
+    // MARK: Data Fetching
+    private func fetchNotes(with searchText: String = "") {
+        noteRepository.getNotes()
+            .receive(on: DispatchQueue.main)
+            .map { notes in
+                if searchText.isEmpty {
+                    return notes
+                } else {
+                    return notes.filter {
+                        $0.name.localizedCaseInsensitiveContains(searchText) ||
+                        $0.content.localizedCaseInsensitiveContains(searchText)
+                    }
+                }
+            }
+            .sink(receiveCompletion: { completion in
+                if case .failure(let error) = completion {
+                    print("Error fetching notes: \(error.localizedDescription)")
+                }
+            }, receiveValue: { [weak self] fetchedNotes in
+                self?.notes = fetchedNotes
+            })
+            .store(in: &cancellables)
     }
     
     // MARK: Actions
-    
-    func addNote(){
-        let newNote = Note(context: viewContext)
-        newNote.id = UUID()
-        newNote.name = "New Note"
-        newNote.content = ""
-        newNote.dateCreated = Date()
-        newNote.dateLastModified = Date()
-        newNote.isFavorited = false
-
-        saveContext()
+    func addNote() {
+        let result = noteRepository.addNote()
+        if case .success(let newNote) = result {
+            notes.insert(newNote, at: 0)
+        }
     }
     
     func delete(note: Note) {
-        viewContext.delete(note)
-        saveContext()
+        let result = noteRepository.deleteNote(note)
+        if case .success = result {
+            if let index = notes.firstIndex(of: note) {
+                notes.remove(at: index)
+            }
+        }
     }
-
+    
     func deleteNotes(offsets: IndexSet) {
-        offsets.map { notes[$0] }.forEach(viewContext.delete)
-        saveContext()
-    }
-    
-    func updatePredicate(with searchText: String) {
-        if searchText.isEmpty {
-            fetchedResultsController.fetchRequest.predicate = nil
-        } else {
-            fetchedResultsController.fetchRequest.predicate = NSPredicate(
-                format: "name CONTAINS[c] %@ or content CONTAINS[c] %@", // Update this when we add OCR to properly search everything
-                searchText, searchText
-            )
-            performFetch()
+        let notesToDelete = offsets.map { notes[$0] }
+        for note in notesToDelete {
+            delete(note: note)
         }
-    }
-    // MARK: Persistence Helper
-    
-    private func saveContext() {
-        do {
-            try viewContext.save()
-        } catch {
-            let nsError = error as NSError
-            fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
-        }
-    }
-}
-
-// MARK: NSFetchedResultsControllerDelegate
-extension NotesListViewModel: NSFetchedResultsControllerDelegate {
-    func controllerDidChangeContent(_ controller: NSFetchedResultsController<NSFetchRequestResult>) {
-        updateNotesFromController()
     }
 }

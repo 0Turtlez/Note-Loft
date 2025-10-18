@@ -1,17 +1,7 @@
-//
-//  NotesDetailView.swift
-//  Fast Notes
-//
-//  Created by Zachary Davis on 10/5/25.
-//
-
 import SwiftUI
 import PencilKit
-import CoreData
 
 struct NoteDetailView: View {
-    
-    @ObservedObject var note: Note
     
     @StateObject private var viewModel: NotesDetailViewModel
     
@@ -21,7 +11,6 @@ struct NoteDetailView: View {
 #endif
     
     init(note: Note){
-        self.note = note
         _viewModel = StateObject(wrappedValue: NotesDetailViewModel(note: note))
     }
     
