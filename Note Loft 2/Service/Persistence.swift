@@ -35,7 +35,7 @@ struct PersistenceController {
     
     
     init(inMemory: Bool = false) {
-        container = NSPersistentCloudKitContainer(name: "Fast_Notes")
+        container = NSPersistentCloudKitContainer(name: "Note_Loft")
         if inMemory {
             container.persistentStoreDescriptions.first!.url = URL(fileURLWithPath: "/dev/null")
         }

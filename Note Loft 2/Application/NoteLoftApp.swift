@@ -10,7 +10,7 @@ import CoreData
 import Combine
 
 @main
-struct FastNotesApp: App {
+struct NoteLoftApp: App {
     
     #if os(iOS)
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
