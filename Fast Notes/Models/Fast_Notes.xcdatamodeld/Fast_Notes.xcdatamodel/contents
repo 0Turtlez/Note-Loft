@@ -4,8 +4,9 @@
         <attribute name="content" optional="YES" attributeType="String"/>
         <attribute name="dateCreated" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="dateLastModified" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
-        <attribute name="drawingData" optional="YES" attributeType="Binary"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="imageData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="isDrawing" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
         <attribute name="isFavorited" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
         <attribute name="name" optional="YES" attributeType="String"/>
         <relationship name="strokes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Stroke" inverseName="note" inverseEntity="Stroke"/>

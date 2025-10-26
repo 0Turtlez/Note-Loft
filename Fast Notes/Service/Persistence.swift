@@ -6,12 +6,34 @@
 //
 
 import CoreData
+import Combine
 
 struct PersistenceController {
     static let shared = PersistenceController()
+    
+    static var preview: PersistenceController = {
+        let result = PersistenceController(inMemory: true)
+        let viewContext = result.container.viewContext
+        
+        
+        // SAMPLE NOTE 
+        let sampleNote = Note(context: viewContext)
+        sampleNote.name = "Sample Note"
+        sampleNote.content = "This is a sample note."
+        sampleNote.isDrawing = true
+        
+        do {
+            try viewContext.save()
+        } catch {
+            let nsERror = error as NSError
+            fatalError("Unresolved error \(nsERror), \(nsERror.userInfo)")
+        }
+        return result
+    }()
 
     let container: NSPersistentCloudKitContainer
-
+    
+    
     init(inMemory: Bool = false) {
         container = NSPersistentCloudKitContainer(name: "Fast_Notes")
         if inMemory {
@@ -31,6 +53,6 @@ struct PersistenceController {
             }
         })
         container.viewContext.automaticallyMergesChangesFromParent = true
-        container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+        container.viewContext.mergePolicy = NSMergeByPropertyStoreTrumpMergePolicy
     }
 }
