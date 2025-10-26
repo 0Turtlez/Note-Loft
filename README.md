@@ -1,5 +1,5 @@
-# Fast Notes
-Fast Notes is a cross-platform note-taking app for iOS and macOS, engineered for a fast, frictionless, and friendly experience.
+# Note Loft
+Note Loft is a cross-platform note-taking app for iOS and macOS, engineered for a fast, frictionless, and friendly experience.
 
 ## Vision
 The goal is to create an indispensable learning companion that feels powerful but playful, transforming static notes into an integrated study environment. The core of the experience is built on near real-time, seamless synchronization between a user's Apple devices .
