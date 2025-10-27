@@ -307,6 +307,9 @@
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = NoteLoft/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Loft Notes";
+				"INFOPLIST_KEY_CFBundleDisplayName[sdk=iphoneos*]" = "Loft Notes";
+				"INFOPLIST_KEY_CFBundleDisplayName[sdk=macosx*]" = "Loft Notes";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -365,6 +368,9 @@
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = NoteLoft/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Loft Notes";
+				"INFOPLIST_KEY_CFBundleDisplayName[sdk=iphoneos*]" = "Loft Notes";
+				"INFOPLIST_KEY_CFBundleDisplayName[sdk=macosx*]" = "Loft Notes";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
