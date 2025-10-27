@@ -45,6 +45,8 @@ struct NotesDetailViewMac: View {
         VStack {
             if note.isDrawing {
                 ScrollView([.horizontal, .vertical]) {
+                    TextField(viewModel.noteName.isEmpty ? "Untitled Note" : viewModel.noteName, text: $viewModel.noteName)
+
                     CanvasView(drawing: $viewModel.drawing)
                         .frame(width: canvasSize.width, height: canvasSize.height)
                         .border(Color.gray, width: 1)
@@ -83,7 +85,8 @@ struct NotesDetailViewMac: View {
             logger.log("Note Disapeared. Saving Data")
             viewModel.saveNoteData()
         }
-        .toolbar {}
+        .toolbar {
+        }
         .onReceive(NotificationCenter.default.publisher(for: .exportToPDF)) { _ in
             logger.log("Recieved 'Export to PDF' command. Trigger PDF export.")
             let pdfData = viewModel.generatePDFData()

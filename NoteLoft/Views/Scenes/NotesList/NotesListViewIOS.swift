@@ -7,9 +7,11 @@ struct NotesListViewIOS: View {
     @StateObject private var viewModel = NotesListViewModel()
     
     @Environment(\.managedObjectContext) private var viewContext
-    
+    @Environment(\.openURL) var openURL
     @State private var viewMode: ViewMode = .list
     
+    
+    private let donationWebsiteURL = URL(string: "https://ko-fi.com/0turtlez")
     private let logger = Logger(subsystem: "com.TurtlezGames.FastNotes", category: "NotesListViewIOS")
 
     var body: some View {
@@ -26,6 +28,24 @@ struct NotesListViewIOS: View {
                 viewModel.updatePredicate(with: newValue)
             }
             .toolbar{
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        Button {
+                            if let url = donationWebsiteURL {
+                                openURL(url)
+                                
+                            } else {
+                                logger.error("Invalid donation website URL")
+                            }
+                        } label: {
+                            Text("Support Development")
+                        }
+                        .labelStyle(.titleAndIcon)
+                    } label: {
+                        Image(systemName: "heart.fill")
+                    }
+                }
+                
                 ToolbarItemGroup(placement: .navigationBarTrailing) {
                     EditButton()
                     Menu {
